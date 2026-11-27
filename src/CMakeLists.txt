@@ -47,5 +47,5 @@ target_link_libraries(
 if (MSVC)
     target_compile_options(cppprojecttemplate PRIVATE /W4 /WX)
 else ()
-    target_compile_options(cppprojecttemplate PRIVATE -W4 -Werror)
+    target_compile_options(cppprojecttemplate PRIVATE -Wall -Werror)
 endif ()
