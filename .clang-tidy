@@ -1,9 +1,9 @@
 Checks:
-    bugprone-*
-    cppcoreguidelines-*
-    modernize-*
-    performance-*
-    readability-*
+    bugprone-*,
+    cppcoreguidelines-*,
+    modernize-*,
+    performance-*,
+    readability-*,
     - *-redundant-access-specifiers
 HeaderFileExtensions: [h, hpp]
 ImplementationFileExtensions: [c, cc, cpp, cxx]
