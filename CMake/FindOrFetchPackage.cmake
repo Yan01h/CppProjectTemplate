@@ -14,14 +14,34 @@
 
 include(FetchContent)
 
-macro(FindOrFetchPackage lib repository tag)
+macro(find_or_fetch_package lib)
+    set(options "")
+    set(oneValueArgs REPOSITORY TAG SUBDIR)
+    set(multiValueArgs "")
+
+    cmake_parse_arguments(
+        fetch_package
+        "${options}"
+        "${oneValueArgs}"
+        "${multiValueArgs}"
+        ${ARGN}
+    )
+
     find_package(${lib} QUIET)
+
     if (NOT ${lib}_FOUND)
-        FetchContent_Declare(
-            ${lib}
-            GIT_REPOSITORY ${repository}
-            GIT_TAG ${tag}
+        set(
+            fetch_args
+            GIT_REPOSITORY ${fetch_package_REPOSITORY}
+            GIT_TAG ${fetch_package_TAG}
+            GIT_SHALLOW 1
         )
+
+        if (fetch_package_SUBDIR)
+            list(APPEND fetch_args SOURCE_SUBDIR ${fetch_package_SUBDIR})
+        endif ()
+
+        FetchContent_Declare(${lib} ${fetch_args})
         message(STATUS "${lib} not found! Fetching from git repository...")
         FetchContent_MakeAvailable(${lib})
         message(STATUS "${lib} not found! Fetching from git repository... Done")
